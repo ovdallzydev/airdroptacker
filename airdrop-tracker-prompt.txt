@@ -1,0 +1,57 @@
+bu# 🚀 Prompt Master untuk Gemini CLI
+# Proyek: Airdrop Tracker
+# Tujuan: Membuat aplikasi web futuristik untuk mencatat garapan airdrop crypto
+# Teknologi: Next.js + Tailwind + shadcn/ui + Framer Motion + Supabase
+# Hosting: Vercel
+# Database: Supabase (Postgres)
+
+====================================================
+🔹 ATURAN UMUM
+====================================================
+1. Framework utama: Next.js App Router + TypeScript.
+2. Styling: TailwindCSS + shadcn/ui + Framer Motion.
+3. Semua CRUD ke database harus lewat Supabase (supabase-js).
+4. Jangan gunakan Express atau backend terpisah.
+5. Tema UI futuristik + estetik: dark mode default, neon accent (cyan, purple, green).
+6. Typography: Orbitron (judul), Inter atau Space Mono (isi).
+7. Gunakan animasi (Framer Motion) untuk transisi, hover, dan elemen interaktif.
+8. Gunakan glassmorphism (blur transparan) untuk navbar, card, dan panel.
+9. UI harus terasa high-tech & bernuansa cryptocurrency (glow, hologram, animasi).
+
+====================================================
+🔹 ATURAN ERROR HANDLING
+====================================================
+1. Jika fetch API gagal → tampilkan toast: "❌ Gagal memuat data Airdrop".
+2. Jika submit form gagal → tombol berubah "Error!" dengan animasi shake.
+3. Jika Supabase error → log error ke console.error, UI tetap jalan.
+4. Pastikan UI selalu recover dari error, jangan crash global.
+
+====================================================
+🔹 STRUKTUR APP
+====================================================
+Halaman:
+- / (Dashboard)
+   • Navbar transparan (glassmorphism)
+   • Hero section futuristik dengan teks animasi
+   • Statistik: total, selesai, proses, expired (dalam 4 kartu neon)
+   • Grafik timeline dengan efek glow partikel
+   • List airdrop dalam card hologram/glassmorphism
+- /new
+   • Form tambah airdrop (validasi project_name wajib)
+   • Submit → redirect ke dashboard
+- /airdrops/[id]
+   • Detail airdrop
+   • Update status (dropdown neon glow)
+   • Tombol delete dengan konfirmasi futuristik (animasi pulse)
+
+Database (Supabase):
+```sql
+create table airdrops (
+  id uuid primary key default uuid_generate_v4(),
+  project_name text not null,
+  link text,
+  reward text,
+  deadline date,
+  status text check (status in ('Belum Dikerjakan','Proses','Selesai','Expired')) default 'Belum Dikerjakan',
+  created_at timestamp default now()
+);
